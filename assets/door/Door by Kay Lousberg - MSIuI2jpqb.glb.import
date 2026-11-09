@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://d12ar7d7615hs"
-path="res://.godot/imported/Open Locker by J-Toastie - AT7YLkpg6n.glb-4db132d6001e1745b77524891da25846.scn"
+uid="uid://csxrv07qp6obf"
+path="res://.godot/imported/Door by Kay Lousberg - MSIuI2jpqb.glb-a780aac648e1be6974e0958905083986.scn"
 
 [deps]
 
-source_file="res://assets/furniture/Locker 2/Open Locker by J-Toastie - AT7YLkpg6n.glb"
-dest_files=["res://.godot/imported/Open Locker by J-Toastie - AT7YLkpg6n.glb-4db132d6001e1745b77524891da25846.scn"]
+source_file="res://assets/door/Door by Kay Lousberg - MSIuI2jpqb.glb"
+dest_files=["res://.godot/imported/Door by Kay Lousberg - MSIuI2jpqb.glb-a780aac648e1be6974e0958905083986.scn"]
 
 [params]
 

@@ -18,9 +18,9 @@ func open_locker():
 	# Update the cabinet state to open
 	is_open = true 
 	
-	# another function this one to close the cabinets doors 
+	# another function this one to close the locker doors 
 func close_locker():
-	#play the same animation backwards to close the cabinets doors. 
+	#play the same animation backwards to close the lockers doors. 
 	animation_player.play_backwards("open")
 	# update the cabintes stat to closed
 	is_open= false
@@ -30,7 +30,7 @@ func _input(event):
 	if event.is_action_pressed("interact "):
 		print("E key works")
 	
-	#check if the interact button (E) is pressed and the player is near the cabinets area. 
+	#check if the interact button (E) is pressed and the player is near the locker area. 
 	if event.is_action_pressed("interact ") and player_near:
 		print ("E pressed near locker")
 		
@@ -42,7 +42,7 @@ func _input(event):
 			open_locker() 
 
 
-#function that check if something enter the area around the cabinet 
+#function that check if something enter the area around the locker 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	#check if the player entering the area is type CharacterBody3D
 	if body is CharacterBody3D: 
@@ -51,13 +51,9 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		print ("Player is near the cabinet")
 
 
-# function that check if something leaves the area around the cabinet
+# function that check if something leaves the area around the locker
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	#check if the aboject leaving the area is the player.  
 	if body is CharacterBody3D: 
 		#the player is no longer close to the cabinets area. 
 		player_near= false  
-
-
-func _on_interaction_area_body_entered(body: Node3D) -> void:
-	pass # Replace with function body.
