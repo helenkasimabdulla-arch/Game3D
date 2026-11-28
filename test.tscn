@@ -55,11 +55,11 @@ size = Vector3(72, 1, 84.5)
 [sub_resource type="BoxMesh" id="BoxMesh_qt16cw"]
 size = Vector3(72, 1, 84.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_bp2vf5"]
-size = Vector3(72, 3, 84.591156)
+[sub_resource type="BoxShape3D" id="BoxShape3D_1sd931"]
+size = Vector3(72, 3, 84.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_6h3joq"]
-size = Vector3(72, 3, 84.591156)
+[sub_resource type="BoxMesh" id="BoxMesh_1tdh8d"]
+size = Vector3(72, 3, 84.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_17cczc"]
 size = Vector3(1, 7.5, 84.5)
@@ -362,14 +362,14 @@ material_override = ExtResource("3_18dwr")
 mesh = SubResource("BoxMesh_qt16cw")
 
 [node name="Floor2" type="StaticBody3D" parent="Structure" unique_id=742187287]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.239694, 7.990179, -11.866694)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, -12.25)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/Floor2" unique_id=92727538]
-shape = SubResource("BoxShape3D_bp2vf5")
+shape = SubResource("BoxShape3D_1sd931")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Structure/Floor2" unique_id=64003725]
 material_override = ExtResource("5_ih61c")
-mesh = SubResource("BoxMesh_6h3joq")
+mesh = SubResource("BoxMesh_1tdh8d")
 
 [node name="OuterWalls" type="Node3D" parent="Structure" unique_id=1022844607 groups=["navigation_source"]]
 
