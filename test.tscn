@@ -19,7 +19,7 @@
 [ext_resource type="Material" uid="uid://0d7wmichng3x" path="res://Matrialer/Blackboard.tres" id="17_17hpg"]
 [ext_resource type="Material" uid="uid://0ieg8rj25imh" path="res://Matrialer/Desk_Wood.tres" id="18_18a97"]
 [ext_resource type="PackedScene" uid="uid://0lthvj1nqhn7" path="res://assets/furniture/broken window by Jean Paul Nelson - 09AYwzfEHvp.glb" id="19_ui5ut"]
-[ext_resource type="PackedScene" uid="uid://dlrqnb6q4m2xf" path="res://scenes/cabinet.tscn" id="20_1jnhc"]
+[ext_resource type="PackedScene" uid="uid://xlf4y2cgjmso" path="res://scenes/props/HidingWardrobe.tscn" id="20_1ttww"]
 [ext_resource type="PackedScene" uid="uid://cxnfswqgvp13p" path="res://assets/furniture/Door by Quaternius.glb" id="21_oht4w"]
 [ext_resource type="PackedScene" uid="uid://d21pqoncmlp5e" path="res://assets/furniture/Door by Kay Lousberg - MSIuI2jpqb.glb" id="22_1htqb"]
 [ext_resource type="Material" uid="uid://km3ya34t27ie" path="res://Matrialer/Metal_Dark.tres" id="23_1zdz1"]
@@ -262,6 +262,9 @@ size = Vector3(0.8, 1.1, 0.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1u6rpu"]
 size = Vector3(0.8, 1.1, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18jq2d"]
+size = Vector3(2.2, 2, 2.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1utf22"]
 size = Vector3(3.84, 3.4, 0.3)
@@ -857,19 +860,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.235775, 2.953744, -11.2168
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.235775, 2.953744, -8.306795)
 
 [node name="CubicleDoor_1" parent="Rooms/WC" unique_id=1205698264 instance=ExtResource("11_1yek3")]
-transform = Transform3D(2.8, 0, 0, 0, 1.6, 0, 0, 0, 2.8, 30.38497, 1, -8.33098)
+transform = Transform3D(0.724693, 0, 2.704592, 0, 1.6, 0, -2.704592, 0, 0.724693, 30.38497, 1, -8.33098)
 
 [node name="CubicleDoor_2" parent="Rooms/WC" unique_id=1396138939 instance=ExtResource("11_1yek3")]
-transform = Transform3D(2.8, 0, 0, 0, 1.6, 0, 0, 0, 2.8, 30.38497, 1, -11.272323)
+transform = Transform3D(0.724693, 0, 2.704592, 0, 1.6, 0, -2.704592, 0, 0.724693, 30.38497, 1, -11.272323)
 
 [node name="CubicleDoor_3" parent="Rooms/WC" unique_id=551274246 instance=ExtResource("11_1yek3")]
-transform = Transform3D(2.8, 0, 0, 0, 1.6, 0, 0, 0, 2.8, 30.38497, 1, -14.136977)
+transform = Transform3D(0.724693, 0, 2.704592, 0, 1.6, 0, -2.704592, 0, 0.724693, 30.38497, 1, -14.136977)
 
 [node name="CubicleDoor_4" parent="Rooms/WC" unique_id=926020685 instance=ExtResource("11_1yek3")]
-transform = Transform3D(2.8, 0, 0, 0, 1.6, 0, 0, 0, 2.8, 30.38497, 1, -16.987116)
+transform = Transform3D(0.724693, 0, 2.704592, 0, 1.6, 0, -2.704592, 0, 0.724693, 30.38497, 1, -16.987116)
 
 [node name="CubicleDoor_5" parent="Rooms/WC" unique_id=727695609 instance=ExtResource("11_1yek3")]
-transform = Transform3D(2.8, 0, 0, 0, 1.6, 0, 0, 0, 2.8, 30.38497, 1, -19.80528)
+transform = Transform3D(0.724693, 0, 2.704592, 0, 1.6, 0, -2.704592, 0, 0.724693, 30.38497, 1, -19.80528)
 
 [node name="TripleSink" type="StaticBody3D" parent="Rooms/WC" unique_id=1154813040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.51527, 1, -28.35)
@@ -1287,11 +1290,79 @@ transform = Transform3D(10.428056, 0, 0, 0, 23.79506, 0, 0, 0, 25.673851, -34.8,
 
 [node name="HidingSpots" type="Node3D" parent="." unique_id=1732333031 groups=["navigation_source"]]
 
-[node name="Cabinet" parent="HidingSpots" unique_id=1511690275 instance=ExtResource("20_1jnhc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -15.540927)
+[node name="HidingWardrobe_Hall_1" parent="HidingSpots" unique_id=1511690275 instance=ExtResource("20_1ttww")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1, -28.85)
 
-[node name="Cabinet2" parent="HidingSpots" unique_id=568718664 instance=ExtResource("20_1jnhc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.223492, 1, -16.402596)
+[node name="HidingWardrobe_Hall_2" parent="HidingSpots" unique_id=568718664 instance=ExtResource("20_1ttww")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -22, 1, -5.9)
+
+[node name="HidingWardrobe_Hall_3" parent="HidingSpots" unique_id=341247261 instance=ExtResource("20_1ttww")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20.6, 1, -20)
+
+[node name="HidingWardrobe_Corridor_1" parent="HidingSpots" unique_id=1054696362 instance=ExtResource("20_1ttww")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.6, 1, 15)
+
+[node name="HidingWardrobe_Classroom1" parent="HidingSpots" unique_id=469331070 instance=ExtResource("20_1ttww")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -34.3, 1, 22)
+
+[node name="HidingWardrobe_Classroom2" parent="HidingSpots" unique_id=452553451 instance=ExtResource("20_1ttww")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 34.3, 1, 22)
+
+[node name="HidingWardrobe_Classroom3" parent="HidingSpots" unique_id=435775832 instance=ExtResource("20_1ttww")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -34.3, 1, -36)
+
+[node name="HidingWardrobe_Classroom4" parent="HidingSpots" unique_id=553219165 instance=ExtResource("20_1ttww")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 34.3, 1, -36)
+
+[node name="HideSpot_WC_1" type="Area3D" parent="HidingSpots" unique_id=1479128363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.2, 1, -6.9)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HidingSpots/HideSpot_WC_1" unique_id=2103693038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_18jq2d")
+
+[node name="HidePoint" type="Marker3D" parent="HidingSpots/HideSpot_WC_1" unique_id=1386095842 groups=["hiding_spot"]]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0, 0)
+
+[node name="HideSpot_WC_2" type="Area3D" parent="HidingSpots" unique_id=1495905982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.2, 1, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HidingSpots/HideSpot_WC_2" unique_id=1399867025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_18jq2d")
+
+[node name="HidePoint" type="Marker3D" parent="HidingSpots/HideSpot_WC_2" unique_id=1992585243 groups=["hiding_spot"]]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0, 0)
+
+[node name="HideSpot_WC_3" type="Area3D" parent="HidingSpots" unique_id=1512683601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.2, 1, -12.88)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HidingSpots/HideSpot_WC_3" unique_id=1519126024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_18jq2d")
+
+[node name="HidePoint" type="Marker3D" parent="HidingSpots/HideSpot_WC_3" unique_id=1647159164 groups=["hiding_spot"]]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0, 0)
+
+[node name="HideSpot_WC_4" type="Area3D" parent="HidingSpots" unique_id=1529461220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.2, 1, -15.7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HidingSpots/HideSpot_WC_4" unique_id=952442243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_18jq2d")
+
+[node name="HidePoint" type="Marker3D" parent="HidingSpots/HideSpot_WC_4" unique_id=510263717 groups=["hiding_spot"]]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0, 0)
+
+[node name="HideSpot_WC_5" type="Area3D" parent="HidingSpots" unique_id=1546238839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.2, 1, -18.55)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HidingSpots/HideSpot_WC_5" unique_id=684947778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_18jq2d")
+
+[node name="HidePoint" type="Marker3D" parent="HidingSpots/HideSpot_WC_5" unique_id=1670467134 groups=["hiding_spot"]]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0, 0)
 
 [node name="Gameplay" type="Node3D" parent="." unique_id=1526589293]
 
