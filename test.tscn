@@ -1547,7 +1547,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 26)
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -16.6, 2.55, 28.8)
 
 [node name="Key_Classroom2" type="MeshInstance3D" parent="Gameplay/Keys" unique_id=2012555808]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 1.76, 18)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 1.76, 18.17)
 material_override = ExtResource("25_9gsdn")
 mesh = SubResource("BoxMesh_1lyotq")
 
@@ -1560,7 +1560,7 @@ material_override = ExtResource("25_9gsdn")
 mesh = SubResource("BoxMesh_1lyotq")
 
 [node name="Book_03" parent="Gameplay/Books" unique_id=461531956 instance=ExtResource("24_az5j5")]
-transform = Transform3D(0, -0.5, 0, 0.5, 0, 0, 0, 0, 0.5, -20.05, 1.805, -40)
+transform = Transform3D(0, -0.5, 0, 0.5, 0, 0, 0, 0, 0.5, -20.05, 1.805, -39.92)
 
 [node name="Key_Classroom4" type="MeshInstance3D" parent="Gameplay/Keys" unique_id=2113221522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.65, 1.545, -50.1)
@@ -1571,7 +1571,7 @@ mesh = SubResource("BoxMesh_1lyotq")
 transform = Transform3D(0, 0, 0.5, 0, 0.5, 0, -0.5, 0, 0, 34.78, 1.25, -41.5)
 
 [node name="Key_PrincipalsOffice" type="MeshInstance3D" parent="Gameplay/Keys" unique_id=423925428]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.45, 1.76, -35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.45, 1.76, -34.83)
 material_override = ExtResource("25_9gsdn")
 mesh = SubResource("BoxMesh_1lyotq")
 
