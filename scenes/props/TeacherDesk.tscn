@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://v3p0tc6gdk6e"]
+
+[ext_resource type="Material" uid="uid://0ieg8rj25imh" path="res://Matrialer/Desk_Wood.tres" id="1_18a97"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1hoojt"]
+size = Vector3(2.4, 0.06, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9or6pn"]
+size = Vector3(2.4, 0.96, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1abnrs"]
+size = Vector3(0.04, 0.99, 0.96)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1x9t9s"]
+size = Vector3(0.52, 0.03, 0.96)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1y1i6h"]
+size = Vector3(2.4, 0.06, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cvvj36"]
+size = Vector3(2.4, 0.96, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11j4sw"]
+size = Vector3(0.04, 0.99, 0.96)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8ugzbm"]
+size = Vector3(0.52, 0.03, 0.96)
+
+[node name="TeacherDesk" type="StaticBody3D" unique_id=342595025]
+
+[node name="Col_Top" type="CollisionShape3D" parent="." unique_id=954662729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+shape = SubResource("BoxShape3D_1hoojt")
+
+[node name="Col_Modesty" type="CollisionShape3D" parent="." unique_id=2097556001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0.48)
+shape = SubResource("BoxShape3D_9or6pn")
+
+[node name="Col_SideRight" type="CollisionShape3D" parent="." unique_id=913202397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.18, 0.495, -0.02)
+shape = SubResource("BoxShape3D_1abnrs")
+
+[node name="Col_PedestalOuter" type="CollisionShape3D" parent="." unique_id=604697835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.18, 0.495, -0.02)
+shape = SubResource("BoxShape3D_1abnrs")
+
+[node name="Col_PedestalInner" type="CollisionShape3D" parent="." unique_id=517945624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.495, -0.02)
+shape = SubResource("BoxShape3D_1abnrs")
+
+[node name="Col_PedestalBottom" type="CollisionShape3D" parent="." unique_id=1619193675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.015, -0.02)
+shape = SubResource("BoxShape3D_1x9t9s")
+
+[node name="Col_PedestalShelf" type="CollisionShape3D" parent="." unique_id=1474358796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.5, -0.02)
+shape = SubResource("BoxShape3D_1x9t9s")
+
+[node name="Mesh_Top" type="MeshInstance3D" parent="." unique_id=652430060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_1y1i6h")
+
+[node name="Mesh_Modesty" type="MeshInstance3D" parent="." unique_id=553544004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0.48)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_cvvj36")
+
+[node name="Mesh_SideRight" type="MeshInstance3D" parent="." unique_id=1899022980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.18, 0.495, -0.02)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_11j4sw")
+
+[node name="Mesh_PedestalOuter" type="MeshInstance3D" parent="." unique_id=744098798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.18, 0.495, -0.02)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_11j4sw")
+
+[node name="Mesh_PedestalInner" type="MeshInstance3D" parent="." unique_id=685409973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.495, -0.02)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_11j4sw")
+
+[node name="Mesh_PedestalBottom" type="MeshInstance3D" parent="." unique_id=779772260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.015, -0.02)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_8ugzbm")
+
+[node name="Mesh_PedestalShelf" type="MeshInstance3D" parent="." unique_id=1751501501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.5, -0.02)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_8ugzbm")

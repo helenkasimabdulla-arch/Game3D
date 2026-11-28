@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://hh1y3gl4i87o"]
+
+[ext_resource type="Material" uid="uid://0ieg8rj25imh" path="res://Matrialer/Desk_Wood.tres" id="1_18a97"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1erag9"]
+size = Vector3(2.4, 2.6, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1dl4vw"]
+size = Vector3(0.05, 2.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1nw4m5"]
+size = Vector3(2.3, 0.05, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1hz802"]
+size = Vector3(2.4, 2.6, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1fnjr9"]
+size = Vector3(0.05, 2.6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_onp09"]
+size = Vector3(2.3, 0.05, 0.46)
+
+[node name="Bookshelf" type="StaticBody3D" unique_id=1473018309]
+
+[node name="Col_Back" type="CollisionShape3D" parent="." unique_id=803314073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.23)
+shape = SubResource("BoxShape3D_1erag9")
+
+[node name="Col_SideLeft" type="CollisionShape3D" parent="." unique_id=224341412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.175, 1.3, 0)
+shape = SubResource("BoxShape3D_1dl4vw")
+
+[node name="Col_SideRight" type="CollisionShape3D" parent="." unique_id=390362385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 1.3, 0)
+shape = SubResource("BoxShape3D_1dl4vw")
+
+[node name="Col_Board1" type="CollisionShape3D" parent="." unique_id=433761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0.02)
+shape = SubResource("BoxShape3D_1nw4m5")
+
+[node name="Col_Board2" type="CollisionShape3D" parent="." unique_id=2097584552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0.02)
+shape = SubResource("BoxShape3D_1nw4m5")
+
+[node name="Col_Board3" type="CollisionShape3D" parent="." unique_id=2114362171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.325, 0.02)
+shape = SubResource("BoxShape3D_1nw4m5")
+
+[node name="Col_Board4" type="CollisionShape3D" parent="." unique_id=50766618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.975, 0.02)
+shape = SubResource("BoxShape3D_1nw4m5")
+
+[node name="Col_Board5" type="CollisionShape3D" parent="." unique_id=67544237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.575, 0.02)
+shape = SubResource("BoxShape3D_1nw4m5")
+
+[node name="Mesh_Back" type="MeshInstance3D" parent="." unique_id=873198198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.23)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_1hz802")
+
+[node name="Mesh_SideLeft" type="MeshInstance3D" parent="." unique_id=1203331519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.175, 1.3, 0)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_1fnjr9")
+
+[node name="Mesh_SideRight" type="MeshInstance3D" parent="." unique_id=1419400560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 1.3, 0)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_1fnjr9")
+
+[node name="Mesh_Board1" type="MeshInstance3D" parent="." unique_id=72108706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0.02)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_onp09")
+
+[node name="Mesh_Board2" type="MeshInstance3D" parent="." unique_id=55331087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0.02)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_onp09")
+
+[node name="Mesh_Board3" type="MeshInstance3D" parent="." unique_id=38553468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.325, 0.02)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_onp09")
+
+[node name="Mesh_Board4" type="MeshInstance3D" parent="." unique_id=21775849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.975, 0.02)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_onp09")
+
+[node name="Mesh_Board5" type="MeshInstance3D" parent="." unique_id=4998230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.575, 0.02)
+material_override = ExtResource("1_18a97")
+mesh = SubResource("BoxMesh_onp09")
