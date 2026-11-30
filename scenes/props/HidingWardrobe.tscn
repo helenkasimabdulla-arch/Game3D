@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://xlf4y2cgjmso"]
+
+[ext_resource type="PackedScene" uid="uid://gaa8xwwm4fir" path="res://assets/furniture/cabinet/Closet by Quaternius - BHEVb1DIuH (1).glb" id="1_nm922"]
+
+[sub_resource type="Animation" id="Animation_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorPivotLeft:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorPivotRight:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_open"]
+resource_name = "open"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorPivotLeft:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -1.745329, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorPivotRight:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.745329, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_close"]
+resource_name = "close"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorPivotLeft:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -1.745329, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorPivotRight:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.745329, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wardrobe"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"close": SubResource("Animation_close"),
+&"open": SubResource("Animation_open")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cwt3b4"]
+size = Vector3(2.3292, 4.4544, 0.09)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1mvnmn"]
+size = Vector3(0.09, 4.4544, 1.2927)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1afj4f"]
+size = Vector3(2.3292, 0.3819, 1.2927)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_esbsm7"]
+size = Vector3(2.3292, 0.6, 1.2927)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12u1th"]
+size = Vector3(1.0068, 3.4725, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ew4am0"]
+size = Vector3(2.3292, 3, 1.6)
+
+[node name="HidingWardrobe" type="StaticBody3D" unique_id=165641857]
+
+[node name="Model" parent="." unique_id=1603931478 instance=ExtResource("1_nm922")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Col_Back" type="CollisionShape3D" parent="." unique_id=1603691437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2272, -0.60135)
+shape = SubResource("BoxShape3D_cwt3b4")
+
+[node name="Col_SideLeft" type="CollisionShape3D" parent="." unique_id=1217422936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1196, 2.2272, 0)
+shape = SubResource("BoxShape3D_1mvnmn")
+
+[node name="Col_SideRight" type="CollisionShape3D" parent="." unique_id=447101741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1196, 2.2272, 0)
+shape = SubResource("BoxShape3D_1mvnmn")
+
+[node name="Col_Top" type="CollisionShape3D" parent="." unique_id=812551225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.26345, 0)
+shape = SubResource("BoxShape3D_1afj4f")
+
+[node name="Col_Bottom" type="CollisionShape3D" parent="." unique_id=1266890741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_esbsm7")
+
+[node name="DoorPivotLeft" type="Node3D" parent="." unique_id=845825990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.008, 2.31, 0.552)
+
+[node name="DoorLeft" type="AnimatableBody3D" parent="DoorPivotLeft" unique_id=1126082418]
+sync_to_physics = false
+
+[node name="Mesh" parent="DoorPivotLeft/DoorLeft" unique_id=707621850 instance=ExtResource("1_nm922")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 1.008, -2.31, -0.552)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorPivotLeft/DoorLeft" unique_id=841267917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5034, 0.02625, 0.02)
+shape = SubResource("BoxShape3D_12u1th")
+
+[node name="DoorPivotRight" type="Node3D" parent="." unique_id=1596339835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.005, 2.31, 0.552)
+
+[node name="DoorRight" type="AnimatableBody3D" parent="DoorPivotRight" unique_id=1206765534]
+sync_to_physics = false
+
+[node name="Mesh" parent="DoorPivotRight/DoorRight" unique_id=979909222 instance=ExtResource("1_nm922")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -1.005, -2.31, -0.552)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorPivotRight/DoorRight" unique_id=1471188465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5034, 0.02625, 0.02)
+shape = SubResource("BoxShape3D_12u1th")
+
+[node name="HidePoint" type="Marker3D" parent="." unique_id=1960670133 groups=["hiding_spot"]]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.6, -0.05)
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=1703473798]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=896452921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1.44635)
+shape = SubResource("BoxShape3D_ew4am0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=533470900]
+libraries/ = SubResource("AnimationLibrary_wardrobe")
+
+[node name="Closet_LeftDoor" parent="Model/RootNode" index="0"]
+visible = false
+
+[node name="Closet_RightDoor" parent="Model/RootNode" index="1"]
+visible = false
+
+[node name="Closet_RightDoor" parent="DoorPivotLeft/DoorLeft/Mesh/RootNode" index="1"]
+visible = false
+
+[node name="Closet" parent="DoorPivotLeft/DoorLeft/Mesh/RootNode" index="2"]
+visible = false
+
+[node name="Closet_LeftDoor" parent="DoorPivotRight/DoorRight/Mesh/RootNode" index="0"]
+visible = false
+
+[node name="Closet" parent="DoorPivotRight/DoorRight/Mesh/RootNode" index="2"]
+visible = false
+
+[editable path="Model"]
+[editable path="DoorPivotLeft/DoorLeft/Mesh"]
+[editable path="DoorPivotRight/DoorRight/Mesh"]

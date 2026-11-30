@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://eql8uut00yfh"]
+
+[node name="CollectedHUD" type="CanvasLayer" unique_id=1314133003]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=419512832]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_bottom = 120.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1548801741]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Books" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=492457832]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="Book_Slot_1" type="ColorRect" parent="MarginContainer/VBoxContainer/Books" unique_id=195143009]
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(40, 52)
+layout_mode = 2
+color = Color(0.45, 0.28, 0.16, 1)
+
+[node name="Book_Slot_2" type="ColorRect" parent="MarginContainer/VBoxContainer/Books" unique_id=144810152]
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(40, 52)
+layout_mode = 2
+color = Color(0.45, 0.28, 0.16, 1)
+
+[node name="Book_Slot_3" type="ColorRect" parent="MarginContainer/VBoxContainer/Books" unique_id=161587771]
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(40, 52)
+layout_mode = 2
+color = Color(0.45, 0.28, 0.16, 1)
+
+[node name="Book_Slot_4" type="ColorRect" parent="MarginContainer/VBoxContainer/Books" unique_id=245475866]
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(40, 52)
+layout_mode = 2
+color = Color(0.45, 0.28, 0.16, 1)
+
+[node name="Book_Slot_5" type="ColorRect" parent="MarginContainer/VBoxContainer/Books" unique_id=262253485]
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(40, 52)
+layout_mode = 2
+color = Color(0.45, 0.28, 0.16, 1)
+
+[node name="Keys" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1381646346]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="Key_Slot_1" type="ColorRect" parent="MarginContainer/VBoxContainer/Keys" unique_id=272204955]
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+color = Color(1, 0.8, 0.15, 1)
+
+[node name="Key_Slot_2" type="ColorRect" parent="MarginContainer/VBoxContainer/Keys" unique_id=288982574]
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+color = Color(1, 0.8, 0.15, 1)
+
+[node name="Key_Slot_3" type="ColorRect" parent="MarginContainer/VBoxContainer/Keys" unique_id=305760193]
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+color = Color(1, 0.8, 0.15, 1)
+
+[node name="Key_Slot_4" type="ColorRect" parent="MarginContainer/VBoxContainer/Keys" unique_id=322537812]
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+color = Color(1, 0.8, 0.15, 1)
+
+[node name="Key_Slot_5" type="ColorRect" parent="MarginContainer/VBoxContainer/Keys" unique_id=339315431]
+modulate = Color(1, 1, 1, 0.35)
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+color = Color(1, 0.8, 0.15, 1)
