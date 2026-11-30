@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dlrqnb6q4m2xf"]
 
 [ext_resource type="Script" uid="uid://d716xcu6o67k" path="res://scripts/cabinet.gd" id="1_54rbh"]
-[ext_resource type="PackedScene" uid="uid://gaa8xwwm4fir" path="res://assets/furniture/cabinet/Closet by Quaternius - BHEVb1DIuH (1).glb" id="1_xr4xt"]
+[ext_resource type="PackedScene" uid="uid://gaa8xwwm4fir" path="res://assets/furniture/cabinet 1/Closet by Quaternius - BHEVb1DIuH (1).glb" id="1_xr4xt"]
 
 [sub_resource type="Animation" id="Animation_c6sfa"]
 length = 0.001
