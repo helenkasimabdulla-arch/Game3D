@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cd8u1811gca4g"]
+
+[ext_resource type="PackedScene" uid="uid://csxrv07qp6obf" path="res://assets/door/Door by Kay Lousberg - MSIuI2jpqb.glb" id="1_hpvv5"]
+[ext_resource type="Script" uid="uid://bw48cwayl0p5j" path="res://scripts/door.gd" id="2_uvdjg"]
+
+[sub_resource type="Animation" id="Animation_83dcw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RootNode/door_B:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(4.371139e-08, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_la1wf"]
+resource_name = "open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RootNode/door_B:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(4.371139e-08, 0, 0), Vector3(0, 1.5707964, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_18pbm"]
+_data = {
+&"RESET": SubResource("Animation_83dcw"),
+&"open": SubResource("Animation_la1wf")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wfni6"]
+size = Vector3(3, 3, 3)
+
+[node name="Root Scene" unique_id=1922823525 instance=ExtResource("1_hpvv5")]
+script = ExtResource("2_uvdjg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1761587814]
+libraries/ = SubResource("AnimationLibrary_18pbm")
+
+[node name="Area3D" type="Area3D" parent="." index="2" unique_id=934436124]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=2137335971]
+shape = SubResource("BoxShape3D_wfni6")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
