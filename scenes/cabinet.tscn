@@ -71,10 +71,10 @@ script = ExtResource("1_54rbh")
 
 [node name="Root Scene" parent="." unique_id=572693486 instance=ExtResource("1_xr4xt")]
 
-[node name="Closet_LeftDoor" parent="Root Scene/RootNode" parent_id_path=PackedInt32Array(572693486, 1112630494) index="0" unique_id=574875412]
+[node name="Closet_LeftDoor" parent="Root Scene/RootNode" parent_id_path=PackedInt32Array(572693486, 1063735926) index="0" unique_id=62969630]
 transform = Transform3D(100, 0, 0, 0, -4.371139e-06, 100, 0, -100, -4.371139e-06, -0.67184937, 1.539733, 0.36768466)
 
-[node name="Closet_RightDoor" parent="Root Scene/RootNode" parent_id_path=PackedInt32Array(572693486, 1112630494) index="1" unique_id=655755643]
+[node name="Closet_RightDoor" parent="Root Scene/RootNode" parent_id_path=PackedInt32Array(572693486, 1063735926) index="1" unique_id=1520561550]
 transform = Transform3D(100, 0, 0, 0, -4.371139e-06, 100, 0, -100, -4.371139e-06, 0.67047393, 1.539733, 0.3676847)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2021013092]

@@ -1,5 +1,8 @@
 #this scripts controls the cabinet
 extends Node3D
+
+const KeyScript = preload("res://scripts/key.gd")
+
 # Get the Animationsplayer that controls the doors
 @onready var animation_player=$AnimationPlayer
 
@@ -10,6 +13,7 @@ var is_open = false
 #check if the player is close enough to the cabinet.  Startpoint is false since the player is far way from the cabinet. 
 
 var player_near = false
+
 
 # Function that allows the player to open the  doors. 
 func open_door():
@@ -31,7 +35,7 @@ func _input(event):
 		print("E key works")
 	
 	#check if the interact button (E) is pressed and the player is near the locker area. 
-	if event.is_action_pressed("interact ") and player_near:
+	if event.is_action_pressed("interact ") and player_near and KeyScript.key_collected:
 		print ("E pressed near door")
 		
 		#if the cabinet is ospen, close it. 

@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://dskwa4dqkjp0"]
-
-[ext_resource type="PackedScene" uid="uid://cm6884rujapr6" path="res://assets/furniture/cabinet2/Single Door Tall Cabine by Zsky - FsZmlzy5ef.glb" id="1_nyhhp"]
-
-[node name="Root Scene" unique_id=1003537956 instance=ExtResource("1_nyhhp")]
