@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://baxe0yruov47i"]
+
+[ext_resource type="PackedScene" uid="uid://biqqy38dh66f" path="res://assets/furniture/Toiletdoor/Red Door by Kenney - NZxf87zEEm.glb" id="1_ysdss"]
+[ext_resource type="Script" uid="uid://cwwofpbisp7u4" path="res://scripts/toilet_door.gd" id="2_34klg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wfni6"]
+size = Vector3(1.3379648, 3, 0.97826767)
+
+[node name="Root Scene" unique_id=1909474093 instance=ExtResource("1_ysdss")]
+script = ExtResource("2_34klg")
+
+[node name="door" parent="RootNode/door-rotate-square-a" parent_id_path=PackedInt32Array(1095910742) index="0" unique_id=668715777]
+transform = Transform3D(1, 4.0179977e-31, -3.8754095e-16, -5.909088e-30, 1, -1.4210855e-14, 3.8754095e-16, 1.4210855e-14, 1, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." index="2" unique_id=1877804107]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=168854363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07157594, 0, 0.4739132)
+shape = SubResource("BoxShape3D_wfni6")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
