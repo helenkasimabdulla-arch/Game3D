@@ -32,7 +32,6 @@
 [ext_resource type="Material" uid="uid://km3ya34t27ie" path="res://Matrialer/Metal_Dark.tres" id="30_1zdz1"]
 [ext_resource type="PackedScene" uid="uid://2y70ltgn32ws" path="res://assets/book/Book by Quaternius - h3Wh4fxSQX.glb" id="31_az5j5"]
 [ext_resource type="Material" uid="uid://d0b7ledwiytn" path="res://Matrialer/Key_Placeholder.tres" id="32_9gsdn"]
-[ext_resource type="PackedScene" uid="uid://eql8uut00yfh" path="res://scenes/ui/CollectedHUD.tscn" id="33_18btj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iloqd"]
 
@@ -2198,8 +2197,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 1, -15)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="Gameplay" unique_id=11240439]
 navigation_mesh = SubResource("NavigationMesh_school")
-
-[node name="CollectedHUD" parent="Gameplay" unique_id=589388498 instance=ExtResource("33_18btj")]
 
 [node name="Lighting" type="Node3D" parent="." unique_id=2050862625]
 

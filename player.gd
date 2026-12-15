@@ -17,6 +17,11 @@ var stamina: float = max_stamina
 var regen_timer: float = 0.0
 var exhausted: bool = false
 
+#Hiding
+var hiding: bool = false                            # true while the player is inside a wardrobe
+var wardrobe: Node3D = null                         # the wardrobe the player is hiding in
+var position_before_hiding: Vector3 = Vector3.ZERO  # where the player stood before hiding
+
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 @onready var head: Node3D = $Head
@@ -39,8 +44,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+	# Press E to hide in a wardrobe, or press E again to come out
+	if event.is_action_pressed("interact "):
+		if hiding == true:
+			leave_wardrobe()
+		else:
+			enter_wardrobe()
+
 
 func _physics_process(delta: float) -> void:
+	# The player can't walk while hiding (looking around still works)
+	if hiding == true:
+		return
+
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 
@@ -80,3 +96,47 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	stamina_bar.value = stamina
+
+
+# Hiding in wardrobes
+
+# Returns the wardrobe the player is standing next to, or null if there is none.
+func find_nearest_wardrobe() -> Node3D:
+	var hide_points: Array = get_tree().get_nodes_in_group("hiding_spot")
+	for i in range(hide_points.size()):
+		var w: Node3D = hide_points[i].get_parent()
+		var is_wardrobe: bool = w.name.begins_with("HidingWardrobe")
+		var distance: float = global_position.distance_to(w.global_position)
+		if is_wardrobe && distance < 2.5:
+			return w
+	return null
+
+
+func enter_wardrobe() -> void:
+	wardrobe = find_nearest_wardrobe()
+	if wardrobe == null:
+		return
+
+	position_before_hiding = global_position
+	var hide_point: Marker3D = wardrobe.get_node("HidePoint")
+	var animation: AnimationPlayer = wardrobe.get_node("AnimationPlayer")
+
+	# Move the player inside the wardrobe, facing out
+	global_position = hide_point.global_position + Vector3(0, 1, 0)
+	rotation.y = hide_point.global_rotation.y
+	$CollisionShape3D.disabled = true    # so the wardrobe walls don't push the player out
+	hiding = true
+
+	animation.play("close")    # doors swing shut behind the player
+
+
+func leave_wardrobe() -> void:
+	var animation: AnimationPlayer = wardrobe.get_node("AnimationPlayer")
+
+	# Put the player back where they stood
+	global_position = position_before_hiding
+	$CollisionShape3D.disabled = false
+	hiding = false
+
+	animation.play("close")    # doors swing shut behind the player
+	wardrobe = null

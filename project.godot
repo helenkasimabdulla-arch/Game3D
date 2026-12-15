@@ -27,6 +27,7 @@ import/blender/enabled=false
 [global_group]
 
 Player="Player group used by for example the monster"
+enemy=""
 
 [input]
 
