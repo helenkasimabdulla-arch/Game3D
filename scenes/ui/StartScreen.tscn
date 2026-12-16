@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://wk3g8tacmt1n"]
+
+[ext_resource type="Script" uid="uid://f524yprqktnf" path="res://scripts/start_screen.gd" id="1_vbeia"]
+[ext_resource type="Material" uid="uid://b21t4tqjkhyno" path="res://Matrialer/Floor.tres" id="2_18dwr"]
+[ext_resource type="Material" uid="uid://fd1r86x68die" path="res://Matrialer/Wall_Classroom1.tres" id="3_47fsk"]
+[ext_resource type="Material" uid="uid://vu7f1r6ai4qc" path="res://Matrialer/Summoning_Red.tres" id="4_wx2qn"]
+[ext_resource type="PackedScene" uid="uid://xx8tx0a5ch6j" path="res://scenes/props/Desk.tscn" id="5_u82tl"]
+[ext_resource type="PackedScene" uid="uid://8hl5ycl61ovo" path="res://scenes/props/Chair.tscn" id="6_1654x"]
+[ext_resource type="PackedScene" uid="uid://xlf4y2cgjmso" path="res://scenes/props/HidingWardrobe.tscn" id="7_1ttww"]
+[ext_resource type="PackedScene" uid="uid://2y70ltgn32ws" path="res://assets/book/Book by Quaternius - h3Wh4fxSQX.glb" id="8_az5j5"]
+[ext_resource type="PackedScene" uid="uid://hh1y3gl4i87o" path="res://scenes/props/Bookshelf.tscn" id="9_w2wf6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wax"]
+albedo_color = Color(0.78, 0.7, 0.52, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.5, 0.25, 0.08, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flame"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.5, 0.12, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 1
+background_color = Color(0, 0, 0, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.164706, 0.196078, 0.258824, 1)
+ambient_light_energy = 1.6
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.6
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.02
+volumetric_fog_albedo = Color(0.54, 0.56, 0.6, 1)
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_1ti0jm"]
+size = Vector3(24, 0.2, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_112k5u"]
+size = Vector3(24, 8, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uhh17e"]
+size = Vector3(0.3, 8, 20)
+
+[sub_resource type="TorusMesh" id="TorusMesh_n6dxmf"]
+inner_radius = 1.55
+outer_radius = 1.65
+
+[sub_resource type="TorusMesh" id="TorusMesh_r31bwu"]
+inner_radius = 1.2
+outer_radius = 1.26
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ce65a0"]
+top_radius = 0.04
+bottom_radius = 0.045
+height = 0.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_cfu0jz"]
+radius = 0.014
+height = 0.075
+
+[sub_resource type="Animation" id="Animation_flicker"]
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background/Candle/CandleLight:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.5, 0.9, 1.2, 1.4, 1.9, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [3.0, 3.4, 2.5, 3.2, 2.7, 2.1, 3.2, 3.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lib"]
+_data = {
+&"flicker": SubResource("Animation_flicker")
+}
+
+[sub_resource type="FontVariation" id="FontVariation_f8"]
+spacing_glyph = 8
+variation_embolden = 0.4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_none"]
+
+[sub_resource type="FontVariation" id="FontVariation_f5"]
+spacing_glyph = 5
+variation_embolden = 0.4
+
+[node name="StartScreen" type="Control" unique_id=582373035]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vbeia")
+
+[node name="Background" type="Node3D" parent="." unique_id=1533857495]
+
+[node name="Floor" type="MeshInstance3D" parent="Background" unique_id=1130867102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -5)
+material_override = ExtResource("2_18dwr")
+mesh = SubResource("BoxMesh_1ti0jm")
+
+[node name="BackWall" type="MeshInstance3D" parent="Background" unique_id=1794128407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -8.2)
+material_override = ExtResource("3_47fsk")
+mesh = SubResource("BoxMesh_112k5u")
+
+[node name="LeftWall" type="MeshInstance3D" parent="Background" unique_id=665111217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 4, -5)
+material_override = ExtResource("3_47fsk")
+mesh = SubResource("BoxMesh_uhh17e")
+
+[node name="CircleOuter" type="MeshInstance3D" parent="Background" unique_id=1961382407]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 0.1, 0.01, -4.9)
+material_override = ExtResource("4_wx2qn")
+mesh = SubResource("TorusMesh_n6dxmf")
+
+[node name="CircleInner" type="MeshInstance3D" parent="Background" unique_id=940988844]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 0.1, 0.01, -4.9)
+material_override = ExtResource("4_wx2qn")
+mesh = SubResource("TorusMesh_r31bwu")
+
+[node name="Wardrobe" parent="Background" unique_id=1364564280 instance=ExtResource("7_1ttww")]
+transform = Transform3D(0.997564, 0, 0.069756, 0, 1, 0, -0.069756, 0, 0.997564, -0.95, 0, -7.2)
+
+[node name="Bookshelf" parent="Background" unique_id=1193635979 instance=ExtResource("9_w2wf6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -7.6)
+
+[node name="Chair" parent="Background" unique_id=845528693 instance=ExtResource("6_1654x")]
+transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 0.1, 0, -4.9)
+
+[node name="Desk" parent="Background" unique_id=420138737 instance=ExtResource("5_u82tl")]
+transform = Transform3D(0.970296, 0, -0.241922, 0, 1, 0, 0.241922, 0, 0.970296, 1, 0, -1.75)
+
+[node name="Book" parent="Background" unique_id=1598892701 instance=ExtResource("8_az5j5")]
+transform = Transform3D(0, -0.245746, 0.172073, 0.3, 0, 0, 0, 0.172073, 0.245746, 0.72, 1.06, -1.6)
+
+[node name="Candle" type="Node3D" parent="Background" unique_id=981144517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1, -1.8)
+
+[node name="Wax" type="MeshInstance3D" parent="Background/Candle" unique_id=2013099634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+material_override = SubResource("StandardMaterial3D_wax")
+mesh = SubResource("CylinderMesh_ce65a0")
+
+[node name="Flame" type="MeshInstance3D" parent="Background/Candle" unique_id=1773972881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.245, 0)
+material_override = SubResource("StandardMaterial3D_flame")
+mesh = SubResource("SphereMesh_cfu0jz")
+
+[node name="CandleLight" type="OmniLight3D" parent="Background/Candle" unique_id=431674253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0.03)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 9.0
+
+[node name="CircleGlow" type="OmniLight3D" parent="Background" unique_id=287961501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.2, -5.9)
+light_color = Color(1, 0.1, 0.1, 1)
+light_energy = 2.0
+shadow_enabled = true
+omni_range = 9.0
+
+[node name="Camera3D" type="Camera3D" parent="Background" unique_id=791804840]
+transform = Transform3D(1, 0, 0, 0, 0.987688, 0.156434, 0, -0.156434, 0.987688, -0.65, 1.75, 0.4)
+current = true
+fov = 60.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Background" unique_id=170570141]
+environment = SubResource("Environment_menu")
+
+[node name="CandleFlicker" type="AnimationPlayer" parent="." unique_id=1011674246]
+libraries = {
+&"": SubResource("AnimationLibrary_lib")
+}
+autoplay = &"flicker"
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1121037308]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 90.0
+offset_top = -130.0
+offset_right = 470.0
+offset_bottom = 130.0
+grow_vertical = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Title" type="Label" parent="Menu" unique_id=119583365]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.06, 0.06, 1)
+theme_override_fonts/font = SubResource("FontVariation_f8")
+theme_override_font_sizes/font_size = 46
+text = "GAME TITLE"
+
+[node name="StartButton" type="Button" parent="Menu" unique_id=185439187]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.88, 1)
+theme_override_colors/font_hover_color = Color(0.85, 0.1, 0.1, 1)
+theme_override_colors/font_pressed_color = Color(0.5, 0.04, 0.04, 1)
+theme_override_fonts/font = SubResource("FontVariation_f5")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_none")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_none")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_none")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
+text = "START GAME"
+
+[node name="ExitButton" type="Button" parent="Menu" unique_id=115056989]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.88, 1)
+theme_override_colors/font_hover_color = Color(0.85, 0.1, 0.1, 1)
+theme_override_colors/font_pressed_color = Color(0.5, 0.04, 0.04, 1)
+theme_override_fonts/font = SubResource("FontVariation_f5")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_none")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_none")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_none")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_none")
+text = "EXIT"
+
+[connection signal="pressed" from="Menu/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Menu/ExitButton" to="." method="_on_exit_button_pressed"]

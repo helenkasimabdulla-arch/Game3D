@@ -111,12 +111,12 @@ func find_nearest_wardrobe() -> Node3D:
 			return w
 	return null
 
-
+#Runs the script above and checks if there is a wardrobe
 func enter_wardrobe() -> void:
 	wardrobe = find_nearest_wardrobe()
 	if wardrobe == null:
 		return
-
+#Remembers the position of the player before hiding
 	position_before_hiding = global_position
 	var hide_point: Marker3D = wardrobe.get_node("HidePoint")
 	var animation: AnimationPlayer = wardrobe.get_node("AnimationPlayer")
