@@ -1,28 +1,57 @@
 extends CharacterBody3D
 
 @export var speed: float = 4.0
-@export var sight: int = 10
+@export var sight: float = 10
+@export var boost: float
 
+@onready var idle: bool = false
+@onready var chase: bool = false
 #Refers to the player tree
 @onready var player: Node3D = get_tree().get_first_node_in_group("Player")
+#@onready var points: Node3D = get_tree().get_first_node_in_group("patrol_point")
 @onready var nav = $NavigationAgent3D
-func _physics_process(delta: float) -> void:
+@onready var target: Node3D
+@onready var patrol_points: Array[Node] = get_tree().get_nodes_in_group("patrol_point")
+
+
+func _physics_process(delta: float) -> void:	
 	if not player:
 		return
+	if global_position.distance_to(player.global_position) <= sight:
+		target = player
+		idle = false
+		chase = true	
+	else: 
+		chase = false
+		if idle == false:
+			idle = true
+			target = select_target(patrol_points)
 		
-	
-		
+		if global_position.distance_to(target.global_position) <= 3:
+			idle = false
+	if chase == true:
+		boost = 1.3
+	else:
+		boost = 1
+	#target = select_target(patrol_points)
+	#target = player
+	#target = points
 	if not is_on_floor():
 		velocity.y -= 9.8 * delta
 	else:
 		velocity.y -= 2
 	var next_location = nav.get_next_path_position()
 	var current_location = global_transform.origin
-	var new_velocity = (next_location - current_location).normalized() * speed
-	
+	var new_velocity = (next_location - current_location).normalized() * speed * boost
+	look_at(target.global_position)
 	velocity = velocity.move_toward(new_velocity, 2.5)
 	move_and_slide()
+	nav.target_position = target.global_transform.origin
 	
-func target_position(target):
-		nav.target_position = target
-		
+	
+	
+	
+
+func select_target(patrol_points):
+	return patrol_points.pick_random()
+	
