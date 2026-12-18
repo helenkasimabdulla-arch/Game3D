@@ -32,6 +32,7 @@
 [ext_resource type="Material" uid="uid://km3ya34t27ie" path="res://Matrialer/Metal_Dark.tres" id="30_1zdz1"]
 [ext_resource type="PackedScene" uid="uid://2y70ltgn32ws" path="res://assets/book/Book by Quaternius - h3Wh4fxSQX.glb" id="31_az5j5"]
 [ext_resource type="Material" uid="uid://d0b7ledwiytn" path="res://Matrialer/Key_Placeholder.tres" id="32_9gsdn"]
+[ext_resource type="ArrayMesh" uid="uid://vw6tsanbvmds" path="res://monster.obj" id="33_naet1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iloqd"]
 
@@ -178,20 +179,6 @@ size = Vector3(8, 0.5, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1xssrb"]
 size = Vector3(8, 0.25, 0.6)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_koyin"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_v675d"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rw7md"]
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_v675d"]
-radius = 0.05
-height = 0.1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
-albedo_color = Color(13.398697, 0, 18.892157, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_16j6oc"]
 size = Vector3(4.15, 6.5, 1)
@@ -422,6 +409,18 @@ adjustment_enabled = true
 adjustment_brightness = 0.95
 adjustment_contrast = 1.1
 adjustment_saturation = 0.75
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6qlrc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shobf"]
+albedo_color = Color(0.07255358, 0.4305037, 0.10941953, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lb1cv"]
+emission_enabled = true
+emission = Color(0.75271255, 0.00018963516, 0.6767835, 1)
+emission_energy_multiplier = 8.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2h37t"]
 
 [node name="Node3D" type="Node3D" unique_id=1553864463]
 
@@ -908,29 +907,6 @@ mesh = SubResource("BoxMesh_6hwxdi")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 2.7)
 material_override = ExtResource("13_1aykr")
 mesh = SubResource("BoxMesh_1xssrb")
-
-[node name="Monster" type="CharacterBody3D" parent="." unique_id=1914444436]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -35)
-script = ExtResource("2_g14j6")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Monster" unique_id=355057263]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.856327)
-shape = SubResource("CapsuleShape3D_koyin")
-
-[node name="body" type="MeshInstance3D" parent="Monster" unique_id=1998904372]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.926769)
-mesh = SubResource("CapsuleMesh_v675d")
-surface_material_override/0 = SubResource("StandardMaterial3D_rw7md")
-
-[node name="Left eye" type="MeshInstance3D" parent="Monster/body" unique_id=1239028184]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19159815, 0.6354022, -0.41162872)
-mesh = SubResource("SphereMesh_v675d")
-surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
-
-[node name="Right eye" type="MeshInstance3D" parent="Monster/body" unique_id=1799396111]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18907139, 0.63315177, -0.41654015)
-mesh = SubResource("SphereMesh_v675d")
-surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
 
 [node name="Rooms" type="Node3D" parent="." unique_id=1689094195 groups=["navigation_source"]]
 
@@ -2309,3 +2285,21 @@ omni_range = 4.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting" unique_id=173774003]
 environment = SubResource("Environment_horror")
+
+[node name="Monster" type="CharacterBody3D" parent="." unique_id=1704964127 groups=["enemy"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -48.19476)
+script = ExtResource("2_g14j6")
+sight = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Monster" unique_id=2085609570]
+shape = SubResource("CapsuleShape3D_6qlrc")
+
+[node name="body" type="MeshInstance3D" parent="Monster" unique_id=1157611860]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.85679436, 0)
+mesh = ExtResource("33_naet1")
+surface_material_override/0 = SubResource("StandardMaterial3D_shobf")
+surface_material_override/1 = SubResource("StandardMaterial3D_lb1cv")
+surface_material_override/2 = SubResource("StandardMaterial3D_shobf")
+surface_material_override/3 = SubResource("StandardMaterial3D_2h37t")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="Monster" unique_id=196182416]
