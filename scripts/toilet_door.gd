@@ -6,7 +6,7 @@ extends Node3D
 
 var is_open = false 
 
-#check if the player is close enough to the doors.  Startpoint is false since the player is far way from the cabinet. 
+#check if the player is close enough to the doors.  Startpoint is false since the player is far way from the door. 
 
 var player_near = false
 
@@ -14,14 +14,14 @@ var player_near = false
 func open_door():
 	# Play the  animation to open the door
 	animation_player.play("door|door|open|Animation Base Layer")
-	# Update the cabinet state to open
+	# Update the door state to open
 	is_open = true 
 	
 	# another function this one to close the door
 func close_door():
 	#play the same animation backwards to close the toilet door. 
 	animation_player.play("door|door|close|Animation Base Layer")
-	# update the cabintes stat to closed
+	# update the dooe stat to closed
 	is_open= false
 
 #check if the player presses the interactions key.

@@ -6,11 +6,11 @@ const KeyScript = preload("res://scripts/key.gd")
 # Get the Animationsplayer that controls the doors
 @onready var animation_player=$AnimationPlayer
 
-#checks if the door is open or closed. ##Start point is true the cabinet dooes is closed. 
+#checks if the door is open or closed. ##Start point is true the  dooes is closed. 
 
 var is_open = false 
 
-#check if the player is close enough to the door.  Startpoint is false since the player is far way from the cabinet. 
+#check if the player is close enough to the door. 
 
 var player_near = false
 
@@ -19,14 +19,14 @@ var player_near = false
 func open_door():
 	# Play the  animation to open the doors. 
 	animation_player.play("open")
-	# Update the cabinet state to open
+	# Update the door state to open
 	is_open = true 
 	
 	# Function that allows to close the  doors 
 func close_door():
 	#play the same animation backwards to close the  doors. 
 	animation_player.play_backwards("open")
-	# update the cabintes stat to closed
+	# update the door stat to closed
 	is_open= false
 
 #check if the player presses the interactions key.
@@ -34,7 +34,7 @@ func _input(event):
 	if event.is_action_pressed("interact "):
 		print("E key works")
 	
-	#check if the interact button (E) is pressed and the player is near the locker area. 
+	#check if the interact button (E) is pressed and the player is near the  area. 
 	if event.is_action_pressed("interact ") and player_near and KeyScript.key_collected:
 		print ("E pressed near door")
 		

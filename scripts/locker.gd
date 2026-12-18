@@ -15,14 +15,14 @@ var player_near = false
 func open_locker():
 	# Play the  animation to open the doors. 
 	animation_player.play("open")
-	# Update the cabinet state to open
+	# Update the door state to open
 	is_open = true 
 	
 	# another function this one to close the locker doors 
 func close_locker():
 	#play the same animation backwards to close the lockers doors. 
 	animation_player.play_backwards("open")
-	# update the cabintes stat to closed
+	# update the door stat to closed
 	is_open= false
 
 #check if the player presses the interactions key.
@@ -46,7 +46,7 @@ func _input(event):
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D: 
 		player_near= true
-		print ("Player is near the cabinet")
+		print ("Player is near the locker door")
 
 
 # function that check if something leaves the area around the locker
