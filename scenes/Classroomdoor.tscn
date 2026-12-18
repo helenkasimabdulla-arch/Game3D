@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b11icdg3d5dtj"]
+
+[ext_resource type="PackedScene" uid="uid://cxnfswqgvp13p" path="res://assets/Classroomdoor/Door by Quaternius.glb" id="1_5caj1"]
+[ext_resource type="Script" uid="uid://bd7wqdtts8kjn" path="res://scripts/classroomdoor.gd" id="2_ayy5p"]
+
+[sub_resource type="Animation" id="Animation_ayy5p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RootNode/Door_6:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5caj1"]
+resource_name = "open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RootNode/Door_6:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0), Vector3(-1.5707964, 1.5707964, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ayy5p"]
+_data = {
+&"RESET": SubResource("Animation_ayy5p"),
+&"open": SubResource("Animation_5caj1")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wfni6"]
+size = Vector3(3.3359375, 4, 3)
+
+[node name="Root Scene" unique_id=219800250 instance=ExtResource("1_5caj1")]
+script = ExtResource("2_ayy5p")
+
+[node name="Door_6" parent="RootNode" parent_id_path=PackedInt32Array(1691172674) index="0" unique_id=1733747675]
+transform = Transform3D(100, 0, 0, 0, -4.371139e-06, 100, 0, -100, -4.371139e-06, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=794516358]
+libraries/ = SubResource("AnimationLibrary_ayy5p")
+
+[node name="Area3D" type="Area3D" parent="." index="2" unique_id=319583175]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=314992927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7682171, 1.1756259, 0.0729841)
+shape = SubResource("BoxShape3D_wfni6")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
