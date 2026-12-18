@@ -1,44 +1,57 @@
 extends CharacterBody3D
 
 @export var speed: float = 4.0
-@export var sight: int = 5
+@export var sight: float = 10
+@export var boost: float
 
+@onready var idle: bool = false
+@onready var chase: bool = false
 #Refers to the player tree
 @onready var player: Node3D = get_tree().get_first_node_in_group("Player")
+#@onready var points: Node3D = get_tree().get_first_node_in_group("patrol_point")
+@onready var nav = $NavigationAgent3D
+@onready var target: Node3D
+@onready var patrol_points: Array[Node] = get_tree().get_nodes_in_group("patrol_point")
 
-func _physics_process(delta: float) -> void:
+
+func _physics_process(delta: float) -> void:	
 	if not player:
 		return
+	if global_position.distance_to(player.global_position) <= sight:
+		target = player
+		idle = false
+		chase = true	
+	else: 
+		chase = false
+		if idle == false:
+			idle = true
+			target = select_target(patrol_points)
 		
-		
-		#if the player is more then 5 units aka 5 meters
-	if global_position.distance_to(player.global_position) > sight:
-		return
-		
-		
-		
-		#calculates the direction towards the player (part of chase)
-	var direction: Vector3 = global_position.direction_to(player.global_position)
-	
-	if direction.length() > 2:
-		return
-	
-	
-		#Makes sure the monster doesn't fly towards the player by setting the y to 0. (can be deleted in case of multible floors)
-	direction.y = 0
-	direction = direction.normalized()
-		
-		#set teh velocity to move the monster in the direction of the player
-	
-	velocity.x = direction.x * speed
-	velocity.z = direction.z * speed
-		
-		# in case of the monster floating fx: when spawned above y= 0 moves it down to the floor
+		if global_position.distance_to(target.global_position) <= 3:
+			idle = false
+	if chase == true:
+		boost = 1.3
+	else:
+		boost = 1
+	#target = select_target(patrol_points)
+	#target = player
+	#target = points
 	if not is_on_floor():
 		velocity.y -= 9.8 * delta
-
+	else:
+		velocity.y -= 2
+	var next_location = nav.get_next_path_position()
+	var current_location = global_transform.origin
+	var new_velocity = (next_location - current_location).normalized() * speed * boost
+	look_at(target.global_position)
+	velocity = velocity.move_toward(new_velocity, 2.5)
 	move_and_slide()
-		
-		#makes the monster look at the player
-	if direction.length() > 0:
-		look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
+	nav.target_position = target.global_transform.origin
+	
+	
+	
+	
+
+func select_target(patrol_points):
+	return patrol_points.pick_random()
+	
