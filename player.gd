@@ -24,13 +24,53 @@ var position_before_hiding: Vector3 = Vector3.ZERO  # where the player stood bef
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+# --- Minimap ---
+@export var minimap_size: float = 30.0     # how much of the map is visible (bigger = more zoomed out)
+@export var minimap_height: float = 30.0   # how high above the player the minimap camera is
+
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var stamina_bar: ProgressBar = $CanvasLayer/ProgressBar
+@onready var flashlight: SpotLight3D = $Head/Camera3D/Flashlight
+@onready var minimap_camera: Camera3D = $CanvasLayer/MinimapContainer/SubViewport/MinimapCamera
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+	# Sprint bar
+	stamina_bar.max_value = max_stamina
+	stamina_bar.value = stamina
+	stamina_bar.show_percentage = false
+	stamina_bar.visible = true
+
+	# Flashlight (off at the start)
+	flashlight.visible = false
+	flashlight.light_energy = 3.0
+	flashlight.spot_range = 15.0
+	flashlight.spot_angle = 35.0
+	flashlight.shadow_enabled = true
+
+	# Minimap: an orthographic camera that looks straight down
+	minimap_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	minimap_camera.size = minimap_size
+	minimap_camera.far = 100.0
+	minimap_camera.rotation_degrees = Vector3(-90, 0, 0)
+	minimap_camera.set_cull_mask_value(2, false)    # the minimap camera does not see layer 2 (the roof)
+
+	# Bright ambient light, so the minimap is not dark
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0, 0, 0)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color.WHITE
+	env.ambient_light_energy = 1.0
+	minimap_camera.environment = env
+
+
+func _process(_delta: float) -> void:
+	# The minimap camera follows the player from above
+	minimap_camera.position = Vector3(global_position.x, global_position.y + minimap_height, global_position.z)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -43,6 +83,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+	# Press F to turn the flashlight on or off
+	if event.is_action_pressed("flashlight"):
+		flashlight.visible = not flashlight.visible
 
 	# Press E to hide in a wardrobe, or press E again to come out
 	if event.is_action_pressed("interact "):

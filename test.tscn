@@ -434,20 +434,51 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=609923824]
 
+[node name="Flashlight" type="SpotLight3D" parent="Player/Head/Camera3D" unique_id=1662628607]
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=852085559]
 shape = SubResource("CapsuleShape3D_iloqd")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=2000590260]
 
 [node name="ProgressBar" type="ProgressBar" parent="Player/CanvasLayer" unique_id=162528185]
-anchors_preset = 2
+anchors_preset = 12
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -27.0
-offset_right = 4.0
+offset_top = -4.0
+grow_horizontal = 2
 grow_vertical = 0
 value = 100.0
 show_percentage = false
+
+[node name="MinimapContainer" type="SubViewportContainer" parent="Player/CanvasLayer" unique_id=30820975]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_bottom = 200.0
+grow_horizontal = 0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Player/CanvasLayer/MinimapContainer" unique_id=1886084581]
+handle_input_locally = false
+size = Vector2i(200, 200)
+render_target_update_mode = 4
+
+[node name="MinimapCamera" type="Camera3D" parent="Player/CanvasLayer/MinimapContainer/SubViewport" unique_id=2134973574]
+
+[node name="ColorRect" type="ColorRect" parent="Player/CanvasLayer" unique_id=53865380]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_top = 96.0
+offset_right = -96.0
+offset_bottom = 104.0
+grow_horizontal = 0
+offset_transform_enabled = true
+color = Color(0.9960334, 0, 0, 0.57600003)
 
 [node name="Structure" type="Node3D" parent="." unique_id=1200727326]
 
@@ -468,6 +499,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, -12.25)
 shape = SubResource("BoxShape3D_1sd931")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Structure/Floor2" unique_id=64003725]
+layers = 2
 material_override = ExtResource("5_ih61c")
 mesh = SubResource("BoxMesh_1tdh8d")
 
