@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://263f3ucw3ltp" path="res://player.gd" id="2_hnvm8"]
 [ext_resource type="PackedScene" uid="uid://nnpeu5jqfsam" path="res://scenes/book.tscn" id="3_hnvm8"]
 [ext_resource type="PackedScene" uid="uid://dlrqnb6q4m2xf" path="res://scenes/cabinet.tscn" id="4_esgiu"]
-[ext_resource type="PackedScene" uid="uid://cd8u1811gca4g" path="res://scenes/door.tscn" id="4_n13ss"]
 [ext_resource type="PackedScene" uid="uid://cfasjkcwoq5tc" path="res://scenes/locker.tscn" id="6_qo240"]
 [ext_resource type="PackedScene" uid="uid://baxe0yruov47i" path="res://scenes/toilet_door.tscn" id="7_vqwvb"]
 [ext_resource type="PackedScene" uid="uid://b11icdg3d5dtj" path="res://scenes/Classroomdoor.tscn" id="8_wt5ut"]
@@ -56,13 +55,10 @@ mesh = SubResource("BoxMesh_gmnp7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.622698, 0.81635106, 5.8735065)
 
 [node name="Locker by J-Toastie - aGmZ4jQD2y (2)" parent="Floor" unique_id=106120000 instance=ExtResource("6_qo240")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 5.767553, 5.7838554, 4.503502)
+transform = Transform3D(2.9994438, -0.057773635, 0, 0.057773635, 2.9994438, 0, 0, 0, 3, 7.472582, 1.5790381, 6.189575)
 
 [node name="Key" parent="Floor" unique_id=631233164 instance=ExtResource("1_vqsqb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9588723, 0.5487069, 6.852541)
-
-[node name="Root Scene2" parent="Floor" unique_id=1922823525 instance=ExtResource("4_n13ss")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.305404, 0.5, -3.9222965)
 
 [node name="Root Scene3" parent="Floor" unique_id=219800250 instance=ExtResource("8_wt5ut")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7370219, 0.50000006, 8.783339)
@@ -72,6 +68,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6121564, 0.34509206, 4.0669
 
 [node name="book" parent="Floor" unique_id=246779238 instance=ExtResource("3_hnvm8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.960084, 0.9070711, 2.0091343)
+
+[node name="Root Scene2" parent="Floor" unique_id=1895377006 instance=ExtResource("8_wt5ut")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.640671, 0.7109098, -4.735306)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=883135253]
 light_energy = 1.601
