@@ -40,19 +40,23 @@ _data = {
 &"open": SubResource("Animation_la1wf")
 }
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_wfni6"]
-size = Vector3(3, 3, 3)
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrusg"]
+size = Vector3(2.3101807, 1.7664795, 2.3495483)
 
 [node name="Root Scene" unique_id=1922823525 instance=ExtResource("1_hpvv5")]
 script = ExtResource("2_uvdjg")
+
+[node name="RootNode" parent="." index="0" unique_id=425007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6552525)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1761587814]
 libraries/ = SubResource("AnimationLibrary_18pbm")
 
 [node name="Area3D" type="Area3D" parent="." index="2" unique_id=934436124]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=2137335971]
-shape = SubResource("BoxShape3D_wfni6")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1920913513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65509033, 0.38323975, 1.4311166)
+shape = SubResource("BoxShape3D_xrusg")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

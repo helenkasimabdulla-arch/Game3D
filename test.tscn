@@ -5,6 +5,7 @@
 [ext_resource type="Material" uid="uid://b21t4tqjkhyno" path="res://Matrialer/Floor.tres" id="3_18dwr"]
 [ext_resource type="Material" uid="uid://bpdbaieuj4nby" path="res://Matrialer/Wall.tres" id="4_1933n"]
 [ext_resource type="Material" uid="uid://r3jiemkhkjvr" path="res://Matrialer/Luft.tres" id="5_ih61c"]
+[ext_resource type="PackedScene" uid="uid://csxrv07qp6obf" path="res://assets/door/Door by Kay Lousberg - MSIuI2jpqb.glb" id="5_lb1cv"]
 [ext_resource type="Material" uid="uid://fd1r86x68die" path="res://Matrialer/Wall_Classroom1.tres" id="6_47fsk"]
 [ext_resource type="Material" uid="uid://svx6iktdqoya" path="res://Matrialer/Wall_Classroom2.tres" id="7_19orb"]
 [ext_resource type="Material" uid="uid://hgyiqqjh3j1u" path="res://Matrialer/Wall_Classroom3.tres" id="8_1kwe0"]
@@ -16,7 +17,6 @@
 [ext_resource type="Material" uid="uid://vu7f1r6ai4qc" path="res://Matrialer/Summoning_Red.tres" id="14_wx2qn"]
 [ext_resource type="PackedScene" uid="uid://r75b8udd0cxf" path="res://assets/furniture/Toilet.glb" id="15_1vwjq"]
 [ext_resource type="PackedScene" uid="uid://dvbbsp23ayqxb" path="res://assets/furniture/Toilet Paper.glb" id="16_1tivu"]
-[ext_resource type="PackedScene" uid="uid://mulfik1p0k21" path="res://assets/furniture/Red Door by Kenney.glb" id="17_1yek3"]
 [ext_resource type="PackedScene" uid="uid://bbq168h1s3dxw" path="res://assets/furniture/Triple Sink.glb" id="18_184td"]
 [ext_resource type="PackedScene" uid="uid://xx8tx0a5ch6j" path="res://scenes/props/Desk.tscn" id="19_u82tl"]
 [ext_resource type="PackedScene" uid="uid://8hl5ycl61ovo" path="res://scenes/props/Chair.tscn" id="20_1654x"]
@@ -27,12 +27,15 @@
 [ext_resource type="PackedScene" uid="uid://0lthvj1nqhn7" path="res://assets/furniture/broken window by Jean Paul Nelson - 09AYwzfEHvp.glb" id="25_ui5ut"]
 [ext_resource type="Material" uid="uid://813q6a8d1ah7" path="res://Matrialer/Window_Glass.tres" id="26_mzjcx"]
 [ext_resource type="PackedScene" uid="uid://xlf4y2cgjmso" path="res://scenes/props/HidingWardrobe.tscn" id="27_1ttww"]
-[ext_resource type="PackedScene" uid="uid://cxnfswqgvp13p" path="res://assets/furniture/Door by Quaternius.glb" id="28_oht4w"]
-[ext_resource type="PackedScene" uid="uid://d21pqoncmlp5e" path="res://assets/furniture/Door by Kay Lousberg - MSIuI2jpqb.glb" id="29_1htqb"]
 [ext_resource type="Material" uid="uid://km3ya34t27ie" path="res://Matrialer/Metal_Dark.tres" id="30_1zdz1"]
 [ext_resource type="PackedScene" uid="uid://2y70ltgn32ws" path="res://assets/book/Book by Quaternius - h3Wh4fxSQX.glb" id="31_az5j5"]
+[ext_resource type="PackedScene" uid="uid://nnpeu5jqfsam" path="res://scenes/book.tscn" id="31_shobf"]
 [ext_resource type="Material" uid="uid://d0b7ledwiytn" path="res://Matrialer/Key_Placeholder.tres" id="32_9gsdn"]
+[ext_resource type="PackedScene" uid="uid://baekfc5bunp8" path="res://scenes/key.tscn" id="33_lb1cv"]
 [ext_resource type="ArrayMesh" uid="uid://vw6tsanbvmds" path="res://monster.obj" id="33_naet1"]
+[ext_resource type="PackedScene" uid="uid://b11icdg3d5dtj" path="res://scenes/Classroomdoor.tscn" id="34_6qlrc"]
+[ext_resource type="PackedScene" uid="uid://cd8u1811gca4g" path="res://scenes/door.tscn" id="35_shobf"]
+[ext_resource type="PackedScene" uid="uid://baxe0yruov47i" path="res://scenes/toilet_door.tscn" id="37_2h37t"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iloqd"]
 
@@ -149,6 +152,8 @@ size = Vector3(33.08, 7.5, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_91lpc6"]
 size = Vector3(33.08, 7.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ccef2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_11pj3u"]
 size = Vector3(3.84, 3.1, 1)
@@ -358,15 +363,6 @@ size = Vector3(0.03, 4.5, 4.53)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_18jq2d"]
 size = Vector3(2.2, 2, 2.4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_1utf22"]
-size = Vector3(3.84, 3.4, 0.3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ohcjkv"]
-size = Vector3(1.7, 4.2, 0.3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_13xneb"]
-size = Vector3(3.4, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1lyotq"]
 size = Vector3(0.3, 0.06, 0.12)
@@ -843,6 +839,15 @@ shape = SubResource("BoxShape3D_dplr2b")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Structure/OuterWalls/Wall7" unique_id=69273951]
 material_override = ExtResource("4_1933n")
 mesh = SubResource("BoxMesh_91lpc6")
+
+[node name="Root Scene" parent="Structure/OuterWalls/Wall7" unique_id=1105928990 instance=ExtResource("5_lb1cv")]
+transform = Transform3D(1.2706296, 0, 0, 0, 1.2175333, 0, 0, 0, 1, 16.364235, -2.75, -0.018306732)
+
+[node name="Area3D" type="Area3D" parent="Structure/OuterWalls/Wall7/Root Scene" unique_id=1038365340]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/OuterWalls/Wall7/Root Scene/Area3D" unique_id=1460281487]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.8566923, 1.5712309, 0)
+shape = SubResource("BoxShape3D_ccef2")
 
 [node name="Wall8" type="StaticBody3D" parent="Structure/OuterWalls" unique_id=1081323811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.46, 3.75, 29.5)
@@ -1341,6 +1346,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4.25, -42)
 shape = SubResource("BoxShape3D_1lu4lc")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Rooms/Classroom4/Wall13" unique_id=488538238]
+transform = Transform3D(0.99999934, -0.00031210415, 0.0010891682, 0.00030774254, 0.999992, 0.0039979597, -0.0010904085, -0.0039976216, 0.9999914, 0, 0, 0)
 material_override = ExtResource("9_1mehy")
 mesh = SubResource("BoxMesh_5krizw")
 
@@ -1512,7 +1518,7 @@ mesh = SubResource("TorusMesh_luektv")
 [node name="Furniture" type="Node3D" parent="Rooms/PrincipalsOffice" unique_id=1778788118]
 
 [node name="TeacherDesk" parent="Rooms/PrincipalsOffice/Furniture" unique_id=526341962 instance=ExtResource("21_1tqxg")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 1, -38)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5.0000625, 1.003648, -37.999973)
 
 [node name="Bookshelf_1" parent="Rooms/PrincipalsOffice/Furniture" unique_id=199880030 instance=ExtResource("22_w2wf6")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.25, 1, -42)
@@ -1779,21 +1785,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.235775, 2.953744, -11.2168
 [node name="ToiletPaper_5" parent="Rooms/WC" unique_id=1192234411 instance=ExtResource("16_1tivu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.235775, 2.953744, -8.306795)
 
-[node name="CubicleDoor_1" parent="Rooms/WC" unique_id=1205698264 instance=ExtResource("17_1yek3")]
-transform = Transform3D(0.724693, 0, 2.704592, 0, 1.6, 0, -2.704592, 0, 0.724693, 30.38497, 1, -8.33098)
-
-[node name="CubicleDoor_2" parent="Rooms/WC" unique_id=1396138939 instance=ExtResource("17_1yek3")]
-transform = Transform3D(0.724693, 0, 2.704592, 0, 1.6, 0, -2.704592, 0, 0.724693, 30.38497, 1, -11.272323)
-
-[node name="CubicleDoor_3" parent="Rooms/WC" unique_id=551274246 instance=ExtResource("17_1yek3")]
-transform = Transform3D(0.724693, 0, 2.704592, 0, 1.6, 0, -2.704592, 0, 0.724693, 30.38497, 1, -14.136977)
-
-[node name="CubicleDoor_4" parent="Rooms/WC" unique_id=926020685 instance=ExtResource("17_1yek3")]
-transform = Transform3D(0.724693, 0, 2.704592, 0, 1.6, 0, -2.704592, 0, 0.724693, 30.38497, 1, -16.987116)
-
-[node name="CubicleDoor_5" parent="Rooms/WC" unique_id=727695609 instance=ExtResource("17_1yek3")]
-transform = Transform3D(0.724693, 0, 2.704592, 0, 1.6, 0, -2.704592, 0, 0.724693, 30.38497, 1, -19.80528)
-
 [node name="TripleSink" type="StaticBody3D" parent="Rooms/WC" unique_id=1154813040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.51527, 1, -28.35)
 
@@ -1803,6 +1794,18 @@ shape = SubResource("BoxShape3D_10lx7m")
 
 [node name="Model" parent="Rooms/WC/TripleSink" unique_id=1235796788 instance=ExtResource("18_184td")]
 transform = Transform3D(1.5, 0, 0, 0, 0.35, 0, 0, 0, 0.5, 0, 0, -0.69)
+
+[node name="Root Scene" parent="Rooms/WC" unique_id=1909474093 instance=ExtResource("37_2h37t")]
+transform = Transform3D(1, 0, 0, 0, 1.5804657, 0, 0, 0, 3.2776113, 30.294039, 1.0000001, -8.272408)
+
+[node name="Root Scene2" parent="Rooms/WC" unique_id=383455623 instance=ExtResource("37_2h37t")]
+transform = Transform3D(1, 0, 0, 0, 1.5416954, 0, 0, 0, 2.821392, 30.371975, 1.0000001, -14.160973)
+
+[node name="Root Scene3" parent="Rooms/WC" unique_id=1247277136 instance=ExtResource("37_2h37t")]
+transform = Transform3D(1, 0, 0, 0, 1.5286641, 0, 0, 0, 2.6022072, 30.220146, 1.0000001, -16.82048)
+
+[node name="Root Scene4" parent="Rooms/WC" unique_id=545715904 instance=ExtResource("37_2h37t")]
+transform = Transform3D(1, 0, 0, 0, 1.5496304, 0, 0, 0, 2.808398, 30.297478, 1.0000001, -19.778986)
 
 [node name="Props" type="Node3D" parent="." unique_id=1932994361]
 
@@ -2051,57 +2054,20 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 0, 0)
 [node name="MainDoor" type="StaticBody3D" parent="Gameplay/Doors" unique_id=664079333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 29.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Gameplay/Doors/MainDoor" unique_id=1732897172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
-shape = SubResource("BoxShape3D_1utf22")
-
-[node name="LeafLeft" parent="Gameplay/Doors/MainDoor" unique_id=950532096 instance=ExtResource("29_1htqb")]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -1.92, 0, 0)
-
-[node name="LeafRight" parent="Gameplay/Doors/MainDoor" unique_id=1323603299 instance=ExtResource("29_1htqb")]
-transform = Transform3D(-1.2, 0, 0, 0, 1.2, 0, 0, 0, -1.2, 1.92, 0, 0)
-
 [node name="Door_Classroom2" type="StaticBody3D" parent="Gameplay/Doors" unique_id=891012938]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.75, 1, 1)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Gameplay/Doors/Door_Classroom2" unique_id=485342053]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
-shape = SubResource("BoxShape3D_ohcjkv")
-
-[node name="Model" parent="Gameplay/Doors/Door_Classroom2" unique_id=1127818564 instance=ExtResource("28_oht4w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 0)
 
 [node name="Door_Classroom3" type="StaticBody3D" parent="Gameplay/Doors" unique_id=907790557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1, -30)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Gameplay/Doors/Door_Classroom3" unique_id=1554891340]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
-shape = SubResource("BoxShape3D_ohcjkv")
-
-[node name="Model" parent="Gameplay/Doors/Door_Classroom3" unique_id=1091185073 instance=ExtResource("28_oht4w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 0)
-
 [node name="Door_Classroom4" type="StaticBody3D" parent="Gameplay/Doors" unique_id=790347224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 1, -30)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Gameplay/Doors/Door_Classroom4" unique_id=613358303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
-shape = SubResource("BoxShape3D_ohcjkv")
-
-[node name="Model" parent="Gameplay/Doors/Door_Classroom4" unique_id=902840998 instance=ExtResource("28_oht4w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 0)
+[node name="Root Scene" parent="Gameplay/Doors/Door_Classroom4" unique_id=219800250 instance=ExtResource("34_6qlrc")]
+transform = Transform3D(-0.9999983, 0, 0.0018785447, 0, 1, 0, -0.0018785447, 0, -0.9999983, -0.88735485, 1.1920929e-07, 0.0076236725)
 
 [node name="Door_PrincipalsOffice" type="StaticBody3D" parent="Gameplay/Doors" unique_id=1152471482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -30)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Gameplay/Doors/Door_PrincipalsOffice" unique_id=1995228021]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
-shape = SubResource("BoxShape3D_13xneb")
-
-[node name="LeafLeft" parent="Gameplay/Doors/Door_PrincipalsOffice" unique_id=525917341 instance=ExtResource("28_oht4w")]
-
-[node name="LeafRight" parent="Gameplay/Doors/Door_PrincipalsOffice" unique_id=1081519168 instance=ExtResource("28_oht4w")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
 [node name="PlayerSpawn" type="Marker3D" parent="Gameplay" unique_id=1360165866]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 26)
@@ -2120,8 +2086,8 @@ transform = Transform3D(0, -0.5, 0, 0.5, 0, 0, 0, 0, 0.5, -20.05, 1.805, -39.92)
 [node name="Book_04" parent="Gameplay/Books" unique_id=444754337 instance=ExtResource("31_az5j5")]
 transform = Transform3D(0, 0, 0.5, 0, 0.5, 0, -0.5, 0, 0, 34.78, 1.25, -41.5)
 
-[node name="Book_05" parent="Gameplay/Books" unique_id=427976718 instance=ExtResource("31_az5j5")]
-transform = Transform3D(0, 0, 0.5, 0, 0.5, 0, -0.5, 0, 0, 7, 2.3, -48)
+[node name="book" parent="Gameplay/Books" unique_id=246779238 instance=ExtResource("31_shobf")]
+transform = Transform3D(0.9951526, 0, -0.046813786, 0, 0.47344387, 0, 0.09834273, 0, 0.47371933, 7.0370593, 2.3041763, -48.024822)
 
 [node name="Keys" type="Node3D" parent="Gameplay" unique_id=950282986]
 
@@ -2145,10 +2111,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.45, 1.76, -34.83)
 material_override = ExtResource("32_9gsdn")
 mesh = SubResource("BoxMesh_1lyotq")
 
-[node name="Key_Exit" type="MeshInstance3D" parent="Gameplay/Keys" unique_id=1634217291]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.08, -38)
-material_override = ExtResource("32_9gsdn")
-mesh = SubResource("BoxMesh_1lyotq")
+[node name="Key" parent="Gameplay/Keys" unique_id=631233164 instance=ExtResource("33_lb1cv")]
+transform = Transform3D(0.0034977747, 0, 0.47998857, 0.12362466, 0.969449, -0.0008171232, -0.4885905, 0.24529292, 0.0032294416, -5.687548, 2.0987058, -38.024384)
 
 [node name="PatrolPoints" type="Node3D" parent="Gameplay" unique_id=518539611]
 
@@ -2278,7 +2242,13 @@ shadow_enabled = true
 omni_range = 14.0
 
 [node name="Glow_Book_05" type="OmniLight3D" parent="Lighting" unique_id=412837365]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2.6, -48)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.998048, 2.6, -48)
+light_color = Color(1, 0.701961, 0.278431, 1)
+light_energy = 4.0
+omni_range = 4.0
+
+[node name="Glow_Key" type="OmniLight3D" parent="Lighting" unique_id=898410378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.628503, 2.3759787, -38.02932)
 light_color = Color(1, 0.701961, 0.278431, 1)
 light_energy = 4.0
 omni_range = 4.0
@@ -2303,3 +2273,18 @@ surface_material_override/2 = SubResource("StandardMaterial3D_shobf")
 surface_material_override/3 = SubResource("StandardMaterial3D_2h37t")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="Monster" unique_id=196182416]
+
+[node name="Root Scene" parent="." unique_id=1611931231 instance=ExtResource("34_6qlrc")]
+transform = Transform3D(1.4420599e-05, 0, 1, 0, 1, 0, -1, 0, 1.4420599e-05, 7.3645725, 1.0000001, 0.10058421)
+
+[node name="Root Scene2" parent="." unique_id=893267731 instance=ExtResource("34_6qlrc")]
+transform = Transform3D(-1.9469111, 0, 0.016850026, 0, 1, 0, -0.03333212, 0, -0.9842009, 3.2948937, 1.0088562, -29.721857)
+
+[node name="Root Scene3" parent="." unique_id=431943417 instance=ExtResource("34_6qlrc")]
+transform = Transform3D(-0.99979514, 0, -0.020240616, 0, 1, 0, 0.020240616, 0, -0.99979514, -30.835968, 0.9999998, -29.790731)
+
+[node name="Root Scene5" parent="." unique_id=998773377 instance=ExtResource("35_shobf")]
+transform = Transform3D(-1.2044197, 0, 0.00093475165, 0, 1.2178713, 0, -0.0011258338, 0, -0.9999995, 1.8583103, 1.0083752, 31.126093)
+
+[node name="Root Scene4" parent="." unique_id=1999631991 instance=ExtResource("37_2h37t")]
+transform = Transform3D(1, 0, 0, 0, 1.5549515, 0, 0, 0, 2.7018754, 30.279728, 1.0000001, -11.198962)

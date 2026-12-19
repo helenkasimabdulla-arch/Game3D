@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b11icdg3d5dtj"]
 
-[ext_resource type="PackedScene" uid="uid://cxnfswqgvp13p" path="res://assets/Classroomdoor/Door by Quaternius.glb" id="1_5caj1"]
+[ext_resource type="PackedScene" uid="uid://cxnfswqgvp13p" path="res://assets/furniture/Door by Quaternius.glb" id="1_5caj1"]
 [ext_resource type="Script" uid="uid://bd7wqdtts8kjn" path="res://scripts/classroomdoor.gd" id="2_ayy5p"]
 
 [sub_resource type="Animation" id="Animation_ayy5p"]
@@ -46,16 +46,17 @@ size = Vector3(3.3359375, 4, 3)
 [node name="Root Scene" unique_id=219800250 instance=ExtResource("1_5caj1")]
 script = ExtResource("2_ayy5p")
 
-[node name="Door_6" parent="RootNode" parent_id_path=PackedInt32Array(1691172674) index="0" unique_id=1733747675]
+[node name="Door_6" parent="RootNode" parent_id_path=PackedInt32Array(210064636) index="0" unique_id=1842961860]
 transform = Transform3D(100, 0, 0, 0, -4.371139e-06, 100, 0, -100, -4.371139e-06, 0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=794516358]
 libraries/ = SubResource("AnimationLibrary_ayy5p")
 
 [node name="Area3D" type="Area3D" parent="." index="2" unique_id=319583175]
+transform = Transform3D(0.59659433, 0, 0, 0, 1, 0, 0, 0, 0.10829717, -0.43907157, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=314992927]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7682171, 1.1756259, 0.0729841)
+transform = Transform3D(1.1486923, 0, 0, 0, 1, 0, 0, 0, 6.804862, -0.7682171, 1.1756259, 0.07298411)
 shape = SubResource("BoxShape3D_wfni6")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
