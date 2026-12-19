@@ -145,7 +145,7 @@ func _physics_process(delta: float) -> void:
 # Hiding in wardrobes
 
 # Returns the wardrobe the player is standing next to, or null if there is none.
-func find_nearest_wardrobe() -> Node3D:
+func find_wardrobe_in_reach() -> Node3D:
 	var hide_points: Array = get_tree().get_nodes_in_group("hiding_spot")
 	for i in range(hide_points.size()):
 		var w: Node3D = hide_points[i].get_parent()
@@ -157,7 +157,7 @@ func find_nearest_wardrobe() -> Node3D:
 
 #Runs the script above and checks if there is a wardrobe
 func enter_wardrobe() -> void:
-	wardrobe = find_nearest_wardrobe()
+	wardrobe = find_wardrobe_in_reach()
 	if wardrobe == null:
 		return
 #Remembers the position of the player before hiding
