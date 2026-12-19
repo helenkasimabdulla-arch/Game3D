@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cieuoi2i4clb5"]
+
+[ext_resource type="PackedScene" uid="uid://bpxq440le2ijx" path="res://assets/key2/Key by Jarlan Perez - bR9POSmeZZx.glb" id="1_muwqj"]
+[ext_resource type="Script" uid="uid://b74bati5ngaet" path="res://scripts/key_2.gd" id="2_dop6k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wfni6"]
+
+[node name="Key by Jarlan Perez - bR9POSmeZZx" unique_id=431986572 instance=ExtResource("1_muwqj")]
+script = ExtResource("2_dop6k")
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=656783590]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1512143621]
+shape = SubResource("BoxShape3D_wfni6")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
