@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://263f3ucw3ltp" path="res://player.gd" id="2_hnvm8"]
 [ext_resource type="PackedScene" uid="uid://nnpeu5jqfsam" path="res://scenes/book.tscn" id="3_hnvm8"]
 [ext_resource type="PackedScene" uid="uid://dlrqnb6q4m2xf" path="res://scenes/cabinet.tscn" id="4_esgiu"]
-[ext_resource type="PackedScene" uid="uid://gaa8xwwm4fir" path="res://assets/furniture/cabinet/Closet by Quaternius - BHEVb1DIuH (1).glb" id="5_m43cr"]
+[ext_resource type="PackedScene" uid="uid://cd8u1811gca4g" path="res://scenes/door.tscn" id="4_n13ss"]
+[ext_resource type="PackedScene" uid="uid://cfasjkcwoq5tc" path="res://scenes/locker.tscn" id="6_qo240"]
+[ext_resource type="PackedScene" uid="uid://baxe0yruov47i" path="res://scenes/toilet_door.tscn" id="7_vqwvb"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iloqd"]
 
@@ -15,9 +17,6 @@ size = Vector3(20, 1, 20)
 size = Vector3(20, 1, 20)
 
 [node name="Node3D" type="Node3D" unique_id=1553864463]
-
-[node name="Key" parent="." unique_id=631233164 instance=ExtResource("1_vqsqb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 0)
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1409171937]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
@@ -56,9 +55,22 @@ mesh = SubResource("BoxMesh_gmnp7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=883135253]
+light_energy = 1.601
 
 [node name="Cabinet" parent="." unique_id=1511690275 instance=ExtResource("4_esgiu")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8, 0, 0)
 
-[node name="Root Scene" parent="." unique_id=1878040472 instance=ExtResource("5_m43cr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47424507, 1.724148, -0.05362487)
+[node name="Locker by J-Toastie - aGmZ4jQD2y (2)" parent="." unique_id=106120000 instance=ExtResource("6_qo240")]
+transform = Transform3D(3, 0, 0, 0, 2.9981725, -0.10469849, 0, 0.10469849, 2.9981725, 0, 0.5, 7.753)
+
+[node name="Root Scene" parent="." unique_id=1922823525 instance=ExtResource("4_n13ss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.209446, 0.29256582, 5.0542135)
+
+[node name="Key" parent="." unique_id=631233164 instance=ExtResource("1_vqsqb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7313614, 0.048705935, 2.8227487)
+
+[node name="Cabinet2" parent="." unique_id=946011875 instance=ExtResource("4_esgiu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.829495, 0.007872692, 5.8872986)
+
+[node name="Root Scene2" parent="." unique_id=1909474093 instance=ExtResource("7_vqwvb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1650412, 1.4662861e-07, -3.6531563)

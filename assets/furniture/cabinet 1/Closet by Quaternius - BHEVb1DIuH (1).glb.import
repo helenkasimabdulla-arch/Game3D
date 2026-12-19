@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://gaa8xwwm4fir"
-path="res://.godot/imported/Closet by Quaternius - BHEVb1DIuH (1).glb-0d61223ae9826933858e2d9d7cf24932.scn"
+path="res://.godot/imported/Closet by Quaternius - BHEVb1DIuH (1).glb-fcd41349f16b2ae887901e6cf155dc04.scn"
 
 [deps]
 
-source_file="res://assets/furniture/cabinet/Closet by Quaternius - BHEVb1DIuH (1).glb"
-dest_files=["res://.godot/imported/Closet by Quaternius - BHEVb1DIuH (1).glb-0d61223ae9826933858e2d9d7cf24932.scn"]
+source_file="res://assets/furniture/cabinet 1/Closet by Quaternius - BHEVb1DIuH (1).glb"
+dest_files=["res://.godot/imported/Closet by Quaternius - BHEVb1DIuH (1).glb-fcd41349f16b2ae887901e6cf155dc04.scn"]
 
 [params]
 
