@@ -55,5 +55,5 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	#check if the aboject leaving the area is the player.  
 	if body is CharacterBody3D: 
-		#the player is no longer close to the cabinets area. 
+		#the player is no longer closce to the cabinets area. 
 		player_near= false  
