@@ -19,7 +19,7 @@ var chase: bool = false
 func _physics_process(delta: float) -> void:	
 	if not player:
 		return
-	if global_position.distance_to(player.global_position) <= sight:
+	if global_position.distance_to(player.global_position) <= sight and not player.hiding:
 		target = player
 		idle = false
 		chase = true	
