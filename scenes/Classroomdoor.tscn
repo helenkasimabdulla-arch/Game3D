@@ -46,7 +46,7 @@ size = Vector3(3.3359375, 4, 3)
 [node name="Root Scene" unique_id=219800250 instance=ExtResource("1_5caj1")]
 script = ExtResource("2_ayy5p")
 
-[node name="Door_6" parent="RootNode" parent_id_path=PackedInt32Array(1691172674) index="0" unique_id=1733747675]
+[node name="Door_6" parent="RootNode" parent_id_path=PackedInt32Array(2036190415) index="0" unique_id=1615839337]
 transform = Transform3D(100, 0, 0, 0, -4.371139e-06, 100, 0, -100, -4.371139e-06, 0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=794516358]
