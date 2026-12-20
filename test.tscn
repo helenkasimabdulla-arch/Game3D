@@ -2274,17 +2274,17 @@ surface_material_override/3 = SubResource("StandardMaterial3D_2h37t")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="Monster" unique_id=196182416]
 
-[node name="Root Scene" parent="." unique_id=1611931231 instance=ExtResource("34_6qlrc")]
+[node name="Root Scene" parent="." unique_id=1611931231 groups=["doors"] instance=ExtResource("34_6qlrc")]
 transform = Transform3D(1.4420599e-05, 0, 1, 0, 1, 0, -1, 0, 1.4420599e-05, 7.3645725, 1.0000001, 0.10058421)
 
-[node name="Root Scene2" parent="." unique_id=893267731 instance=ExtResource("34_6qlrc")]
+[node name="Root Scene2" parent="." unique_id=893267731 groups=["doors"] instance=ExtResource("34_6qlrc")]
 transform = Transform3D(-1.9469111, 0, 0.016850026, 0, 1, 0, -0.03333212, 0, -0.9842009, 3.2948937, 1.0088562, -29.721857)
 
-[node name="Root Scene3" parent="." unique_id=431943417 instance=ExtResource("34_6qlrc")]
+[node name="Root Scene3" parent="." unique_id=431943417 groups=["doors"] instance=ExtResource("34_6qlrc")]
 transform = Transform3D(-0.99979514, 0, -0.020240616, 0, 1, 0, 0.020240616, 0, -0.99979514, -30.835968, 0.9999998, -29.790731)
 
-[node name="Root Scene5" parent="." unique_id=998773377 instance=ExtResource("35_shobf")]
+[node name="Root Scene5" parent="." unique_id=998773377 groups=["doors"] instance=ExtResource("35_shobf")]
 transform = Transform3D(-1.2044197, 0, 0.00093475165, 0, 1.2178713, 0, -0.0011258338, 0, -0.9999995, 1.8583103, 1.0083752, 31.126093)
 
-[node name="Root Scene4" parent="." unique_id=1999631991 instance=ExtResource("37_2h37t")]
+[node name="Root Scene4" parent="." unique_id=1999631991 groups=["doors"] instance=ExtResource("37_2h37t")]
 transform = Transform3D(1, 0, 0, 0, 1.5549515, 0, 0, 0, 2.7018754, 30.279728, 1.0000001, -11.198962)
