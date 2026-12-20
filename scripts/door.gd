@@ -1,61 +1,44 @@
-#this scripts controls the door
 extends Node3D
 
+#Accesses the key script 
 const KeyScript = preload("res://scripts/key.gd")
 
-# Get the Animationsplayer that controls the doors
+# References the  AnimationsPlayer node
 @onready var animation_player=$AnimationPlayer
 
-#checks if the door is open or closed. ##Start point is true the  dooes is closed. 
-
+#Tracks the door state
 var is_open = false 
 
-#check if the player is close enough to the door. 
-
+#Tracks whether the player is nearby
 var player_near = false
 
-
-# Function that allows the player to open the  doors. 
+# Opens the door
 func open_door():
-	# Play the  animation to open the doors. 
 	animation_player.play("open")
-	# Update the door state to open
 	is_open = true 
 	
-	# Function that allows to close the  doors 
+# Closes the  doors 
 func close_door():
-	#play the same animation backwards to close the  doors. 
 	animation_player.play_backwards("open")
-	# update the door stat to closed
 	is_open= false
 
-#check if the player presses the interactions key.
+#Handles player input 
 func _input(event):
-	if event.is_action_pressed("interact "):
-		print("E key works")
-	
-	#check if the interact button (E) is pressed and the player is near the  area. 
+	#check the interaction conditions
 	if event.is_action_pressed("interact ") and player_near and KeyScript.key_collected:
 		print ("E pressed near door")
-		
-		#if the door is ospen, close it. 
 		if is_open:
 			close_door()
-			#if the door is closed, open it. 
 		else:
 			open_door() 
 
-
-#function that check if the player enter the area around the door 
+#Detects when the player enter the interaction area
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	#check if the player entering the area is type CharacterBody3D
 	if body is CharacterBody3D: 
 		player_near= true
 		print ("Player is near the door")
 
-
-# function that check if the player leaves the area around the doors
+# Detects when the player leaves the interaction area
 func _on_area_3d_body_exited(body: Node3D) -> void:
-	#check if the aboject leaving the area is the player.  
 	if body is CharacterBody3D: 
 		player_near= false  

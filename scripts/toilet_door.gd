@@ -2,24 +2,21 @@ extends Node3D
 # Get the Animationsplayer that controls the doors
 @onready var animation_player=$AnimationPlayer
 
-#checks if the doors is open or closed. ##Start point is true the toilet doors is closed. 
+#checks if the doors is open or closed.  
 
 var is_open = false 
 
-#check if the player is close enough to the doors.  Startpoint is false since the player is far way from the door. 
 
 var player_near = false
 
-# Function that allows the player to open the doors. 
+# Function  to open the doors. 
 func open_door():
 	# Play the  animation to open the door
 	animation_player.play("door|door|open|Animation Base Layer")
-	# Update the door state to open
 	is_open = true 
 	
-	# another function this one to close the door
+	#  Function to close the door
 func close_door():
-	#play the same animation backwards to close the toilet door. 
 	animation_player.play("door|door|close|Animation Base Layer")
 	# update the dooe stat to closed
 	is_open= false
@@ -33,10 +30,8 @@ func _input(event):
 	if event.is_action_pressed("interact ") and player_near:
 		print ("E pressed near door")
 		
-		#if the door is ospen, close it. 
 		if is_open:
 			close_door()
-			#if the door is closed, open it. 
 		else:
 			open_door() 
 
